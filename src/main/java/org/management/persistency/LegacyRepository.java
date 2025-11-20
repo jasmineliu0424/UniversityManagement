@@ -1,10 +1,10 @@
 package org.management.persistency;
 
-import org.management.college.Department;
-import org.management.professor.FullTimeProfessor;
-import org.management.professor.PartTimeProfessor;
-import org.management.professor.Professor;
-import org.management.student.Student;
+import org.management.legacy.college.Department;
+import org.management.legacy.professor.FullTimeProfessor;
+import org.management.legacy.professor.PartTimeProfessor;
+import org.management.legacy.professor.Professor;
+import org.management.legacy.student.Student;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
