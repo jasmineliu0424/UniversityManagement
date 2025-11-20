@@ -1,4 +1,4 @@
-package org.management.professor;
+package org.management.legacy.professor;
 
 public class PartTimeProfessor extends Professor {
     private double hourlyRate;
@@ -9,7 +9,7 @@ public class PartTimeProfessor extends Professor {
 
     @Override
     public String getEmploymentType() {
-        return "PART_TIME";
+        return EmploymentType.PART_TIME.toString();
     }
 
     public double getHourlyRate() {

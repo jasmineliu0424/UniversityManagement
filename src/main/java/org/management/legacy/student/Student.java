@@ -1,4 +1,4 @@
-package org.management.student;
+package org.management.legacy.student;
 
 public record Student(String name, String address, String coursesRegistered, String homeDepartmentCode) {
 
@@ -8,4 +8,3 @@ public record Student(String name, String address, String coursesRegistered, Str
     }
 
 }
-

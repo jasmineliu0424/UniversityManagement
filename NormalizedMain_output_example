@@ -1,0 +1,65 @@
+23:26:03: Executing ':org.management.NormalizedMain.main()'…
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :org.management.NormalizedMain.main()
+=== Normalized Schema Demo ===
+
+
+Normalized University Department Summary
+Department: CS - Computer Science
+  Students (1):
+    • Alice (ID: 1)
+      Address: Rio de Janeiro, RJ, BR
+      Courses: AI, Data Science, ML
+  Professors (1):
+    • Dr. Lee (PART_TIME)
+      Email: lee@university.edu
+      Hourly Rate: $80.00
+
+Department: ECE - Electrical & Computer Engineering
+  Students (2):
+    • Eliza Doe (ID: 4)
+      Address: Mountain View, CA, USA
+      Courses: FSE, Refactoring, SVT
+    • John Doe (ID: 5)
+      Address: Mountain View, CA, USA
+      Courses: FSE, Refactoring, SVT
+  Professors (2):
+    • Dr. Jane (PART_TIME)
+      Email: jane@university.edu
+      Hourly Rate: $80.00
+    • Dr. Smith (FULL_TIME)
+      Email: smith@university.edu
+      Annual Salary: $120000.00
+
+Department: III - Integrated Innovation Institute
+  Students (2):
+    • Amir Hossein (ID: 2)
+      Address: Susa, Iran
+      Courses: CC, DSSE, Refactoring
+    • John Oliver (ID: 6)
+      Address: Palo Alto, CA, USA
+      Courses: CC, ICS, Refactoring
+  Professors (1):
+    • Prof. Rao (PART_TIME)
+      Email: rao@university.edu
+      Hourly Rate: $80.00
+
+Department: INI - Information Networking Institute
+  Students (1):
+    • Bob (ID: 3)
+      Address: San Jose, CA, USA
+      Courses: ACC, Cloud Infra, Distributed Systems
+  Professors (1):
+    • Prof. Kim (FULL_TIME)
+      Email: kim@university.edu
+      Annual Salary: $120000.00
+
+=== Normalized Demo Complete ===
+
+BUILD SUCCESSFUL in 329ms
+3 actionable tasks: 1 executed, 2 up-to-date
+23:26:03: Execution finished ':org.management.NormalizedMain.main()'.

@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("org.flywaydb.flyway") version "10.8.1"
 }
 
 group = "org.example"
@@ -14,7 +15,16 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    implementation("com.h2database:h2:2.2.224")
+    implementation("com.h2database:h2:2.2.220")
+    implementation("org.flywaydb:flyway-core:10.8.1")
+}
+
+flyway {
+    url = "jdbc:h2:mem:universitydb;DB_CLOSE_DELAY=-1;MODE=REGULAR"
+    user = "sa"
+    password = ""
+    locations = arrayOf("filesystem:src/main/resources/db/migration")
+    cleanDisabled = false
 }
 
 tasks.test {

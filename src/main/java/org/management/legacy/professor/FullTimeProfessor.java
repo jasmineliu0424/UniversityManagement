@@ -1,4 +1,4 @@
-package org.management.professor;
+package org.management.legacy.professor;
 
 public class FullTimeProfessor extends Professor {
     private double annualSalary;
@@ -9,9 +9,8 @@ public class FullTimeProfessor extends Professor {
 
     @Override
     public String getEmploymentType() {
-        return "FULL_TIME";
+        return EmploymentType.FULL_TIME.toString();
     }
-
 
     public double getAnnualSalary() {
         return annualSalary;
