@@ -1,19 +1,28 @@
 package org.management.persistency;
 
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Logger;
+
+import javax.sql.DataSource;
+
 import org.management.legacy.college.Department;
 import org.management.legacy.professor.FullTimeProfessor;
 import org.management.legacy.professor.PartTimeProfessor;
 import org.management.legacy.professor.Professor;
 import org.management.legacy.student.Student;
-
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.sql.*;
-import java.util.*;
-import java.util.logging.Logger;
-import javax.sql.DataSource;
 
 // DO NOT REFACTOR THIS CLASS!!!
 // Simulates a legacy repository using plain JDBC and an in-memory H2 database.
@@ -23,7 +32,7 @@ public class LegacyRepository {
 
     public LegacyRepository() {
         this.dataSource = h2DataSource();
-        initDatabase();   // <-- runs db-init.sql
+        initDatabase(); // <-- runs db-init.sql
     }
 
     private static DataSource h2DataSource() {
@@ -82,7 +91,8 @@ public class LegacyRepository {
             }
 
             // 1) Departments
-            try (PreparedStatement ps = conn.prepareStatement("select dept_code, dept_name from department order by dept_code")) {
+            try (PreparedStatement ps = conn
+                    .prepareStatement("select dept_code, dept_name from department order by dept_code")) {
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         String code = rs.getString("dept_code");
@@ -92,15 +102,19 @@ public class LegacyRepository {
                 }
             }
 
-            if (byCode.isEmpty()) return new ArrayList<>();
+            if (byCode.isEmpty())
+                return new ArrayList<>();
 
             // 2) Students per department
-            try (PreparedStatement ps = conn.prepareStatement("select name, address, courses_registered, student_home_department " + "from student where student_home_department = ? " + "order by name")) {
+            try (PreparedStatement ps = conn
+                    .prepareStatement("select name, address, courses_registered, student_home_department "
+                            + "from student where student_home_department = ? " + "order by name")) {
                 for (Department d : byCode.values()) {
                     ps.setString(1, d.getCode());
                     try (ResultSet rs = ps.executeQuery()) {
                         while (rs.next()) {
-                            Student st = new Student(rs.getString("name"), rs.getString("address"), rs.getString("courses_registered"), rs.getString("student_home_department"));
+                            Student st = new Student(rs.getString("name"), rs.getString("address"),
+                                    rs.getString("courses_registered"), rs.getString("student_home_department"));
                             d.getStudents().add(st);
                         }
                     }
@@ -108,7 +122,9 @@ public class LegacyRepository {
             }
 
             // 3) Professors per department (map to FullTime/PartTime)
-            try (PreparedStatement ps = conn.prepareStatement("select professor_id, name, dept_code, employment_type, email, annual_salary, hourly_rate " + "from professor where dept_code = ? order by name")) {
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "select professor_id, name, dept_code, employment_type, email, annual_salary, hourly_rate "
+                            + "from professor where dept_code = ? order by name")) {
                 for (Department d : byCode.values()) {
                     ps.setString(1, d.getCode());
                     try (ResultSet rs = ps.executeQuery()) {
@@ -133,15 +149,17 @@ public class LegacyRepository {
         String email = rs.getString("email");
         String type = rs.getString("employment_type");
         Double annual = (Double) rs.getObject("annual_salary"); // may be null
-        Double hourly = (Double) rs.getObject("hourly_rate");   // may be null
+        Double hourly = (Double) rs.getObject("hourly_rate"); // may be null
 
         if ("FULL_TIME".equalsIgnoreCase(type)) {
             FullTimeProfessor p = new FullTimeProfessor(id, name, dept, email);
-            if (annual != null) p.setAnnualSalary(annual);
+            if (annual != null)
+                p.setAnnualSalary(annual);
             return p;
         } else if ("PART_TIME".equalsIgnoreCase(type)) {
             PartTimeProfessor p = new PartTimeProfessor(id, name, dept, email);
-            if (hourly != null) p.setHourlyRate(hourly);
+            if (hourly != null)
+                p.setHourlyRate(hourly);
             return p;
         } else {
             throw new IllegalArgumentException("Unknown employment_type: " + type);
@@ -172,13 +190,15 @@ public class LegacyRepository {
             in = cl.getResourceAsStream(classpathResource);
         }
 
-        // 2) Fallback: relative to this class, but from classpath root (add leading slash)
+        // 2) Fallback: relative to this class, but from classpath root (add leading
+        // slash)
         if (in == null) {
             in = LegacyRepository.class.getResourceAsStream("/" + classpathResource);
         }
 
         if (in == null) {
-            throw new IllegalArgumentException("Resource not found on classpath: " + classpathResource + " (expected under src/main/resources/" + classpathResource + ")");
+            throw new IllegalArgumentException("Resource not found on classpath: " + classpathResource
+                    + " (expected under src/main/resources/" + classpathResource + ")");
         }
 
         try (BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
@@ -186,7 +206,8 @@ public class LegacyRepository {
             String line;
             while ((line = br.readLine()) != null) {
                 String trimmed = line.trim();
-                if (trimmed.startsWith("--") || trimmed.isEmpty()) continue;
+                if (trimmed.startsWith("--") || trimmed.isEmpty())
+                    continue;
                 sb.append(line).append('\n');
             }
             for (String raw : sb.toString().split(";")) {

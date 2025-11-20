@@ -1,8 +1,7 @@
 package org.management;
 
-import org.management.legacy.college.Department;
 import org.management.persistency.LegacyRepository;
-
+import org.management.legacy.college.Department;
 /**
  * Main class for running the legacy domain model.
  * Demonstrates usage of the legacy repository and domain classes.
